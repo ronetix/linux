@@ -496,7 +496,17 @@
 		compatible = "ovti,ov5640";
 		reg = <0x3c>;
 		clocks = <&clk IMX93_CLK_CCM_CKO1>;
+		/*
+		 * Parent CKO1 to the 24 MHz crystal. Without the parent the
+		 * mux keeps what it booted with - sys_pll_pfd2 - and the
+		 * closest divider gives 266666667/11 = 24242425 Hz, measured
+		 * in clk_summary. The sensor PLL is computed from the rate
+		 * the driver reads back, so every mode would land ~1% off
+		 * its nominal bit rate. Same idiom as &dphy and &dphy_rx in
+		 * imx93.dtsi.
+		 */
 		assigned-clocks = <&clk IMX93_CLK_CCM_CKO1>;
+		assigned-clock-parents = <&clk IMX93_CLK_24M>;
 		assigned-clock-rates = <24000000>;
 		clock-names = "xclk";
 		status = "disabled";
